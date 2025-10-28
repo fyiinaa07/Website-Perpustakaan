@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Daftar Peminjaman</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="daftar-peminjaman-body">
+    <%- include('layout/sidebar') %>
+
+    <div class="content-container">
+        <h2>📚 Daftar Peminjaman Buku</h2>
+
+        <div class="button-container">
+            <form action="/generate/pdf" method="GET" class="button">
+                <button type="submit">Generate PDF</button>
+            </form>
+            <form action="/generate/excel" method="GET" class="button">
+                <button type="submit">Generate Excel</button>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Peminjam</th>
+                    <th>Nama Buku</th>
+                    <th>Tanggal Pinjam</th>
+                    <th>Tanggal Kembali</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (peminjaman.length > 0) { %>
+                    <% peminjaman.forEach((p, index) => { %>
+                        <tr>
+                            <td><%= index + 1 %></td>
+                            <td><%= p.user_id?.nama || '-' %></td>
+                            <td><%= p.nama_buku || '-' %></td>
+                            <td><%= p.tgl_pinjam || '-' %></td>
+                            <td><%= p.tgl_kembali || 'Belum dikembalikan' %></td>
+                            <td><%= p.status || '-' %></td>
+                        </tr>
+                    <% }) %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="6" style="text-align:center; color:gray;">Belum ada data peminjaman</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
